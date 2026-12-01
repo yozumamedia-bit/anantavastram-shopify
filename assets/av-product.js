@@ -62,16 +62,25 @@
     if (prev) prev.addEventListener('click', done);
     if (next) next.addEventListener('click', done);
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce && 'IntersectionObserver' in window) {
+    /* The nudge is for mouse users only. On a touch screen it moved the strip under the finger and switched the
+       snapping off and on, which made the first swipe jerk (30 Nov 2026). A touch or a wheel also cancels it. */
+    var touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    var touched = false;
+    var stop = function () { touched = true; media.style.scrollSnapType = ''; };
+    media.addEventListener('touchstart', stop, { passive: true });
+    media.addEventListener('pointerdown', stop, { passive: true });
+    media.addEventListener('wheel', stop, { passive: true });
+    if (!reduce && !touch && 'IntersectionObserver' in window) {
       var hio = new IntersectionObserver(function (en) {
         if (!en[0].isIntersecting) return;
         hio.disconnect();
         setTimeout(function () {
-          if (media.scrollLeft > 4) return;
+          if (touched || media.scrollLeft > 4) return;
           nudged = true;
           media.style.scrollSnapType = 'none';
           media.scrollTo({ left: 56, behavior: 'smooth' });
           setTimeout(function () {
+            if (touched) { nudged = false; return; }
             media.scrollTo({ left: 0, behavior: 'smooth' });
             setTimeout(function () { media.style.scrollSnapType = ''; nudged = false; }, 500);
           }, 520);
@@ -81,6 +90,16 @@
     }
   }
   sync();
+  /* Fetch and decode the other photographs once the page has loaded, so a swipe never lands on a blank frame. */
+  var warm = function () {
+    items.forEach(function (el) {
+      var img = el.querySelector('img:not(.av-media__alt)');
+      if (!img) return;
+      img.loading = 'eager';
+      if (img.decode) img.decode().catch(function () {});
+    });
+  };
+  if (document.readyState === 'complete') setTimeout(warm, 300); else window.addEventListener('load', function () { setTimeout(warm, 300); });
   if (!dialog || typeof dialog.showModal !== 'function') return;
   var strip = dialog.querySelector('[data-av-zoom-strip]');
   function largest(img) {

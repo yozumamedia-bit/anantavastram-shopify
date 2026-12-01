@@ -696,8 +696,6 @@ html, body { overflow-x: clip; } /* nothing can push the page sideways, whatever
 .av-product__hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2; padding: 8px 14px; background: rgba(245,239,227,.92); color: var(--av-kumkum); white-space: nowrap; pointer-events: none; transition: opacity 400ms ease; }
 .av-product__hint.is-done { opacity: 0; }
 .av-product__hint-arrow { display: inline-block; animation: av-hint 1.4s ease-in-out infinite; }
-.av-product__hint-touch { display: none; }
-@media (hover: none), (max-width: 767px) { .av-product__hint-touch { display: inline; } .av-product__hint-mouse { display: none; } }
 @keyframes av-hint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .av-product__hint-arrow { animation: none; } }
 
@@ -982,3 +980,13 @@ cart-items .cart__items { border-bottom: 0; padding-bottom: 0; }
 .av-visit__name { font-family: var(--av-font-sans); font-weight: 500; font-size: 17px; color: var(--av-kumkum); }
 @media (hover: hover) { .av-visit__option:hover { background: var(--av-kumkum); } .av-visit__option:hover .av-visit__name, .av-visit__option:hover .av-body { color: var(--av-ivory); } }
 @media (max-width: 480px) { .av-visit__in { padding: 22px 20px 24px; } }
+
+/* Product photographs on touch screens, 30 Nov 2026: one photograph per swipe, each on its own layer, so the strip
+   glides. The hint reads "More" on every device. */
+.av-product__media { -webkit-overflow-scrolling: touch; }
+.av-product__media > * { scroll-snap-stop: always; }
+@media (hover: none), (max-width: 767px) {
+  .av-product__media { touch-action: pan-x pan-y; }
+  .av-product__media > * { transform: translateZ(0); backface-visibility: hidden; }
+  .av-zoom__strip > * { scroll-snap-stop: always; transform: translateZ(0); }
+}
