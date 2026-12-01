@@ -990,3 +990,5 @@ cart-items .cart__items { border-bottom: 0; padding-bottom: 0; }
   .av-product__media > * { transform: translateZ(0); backface-visibility: hidden; }
   .av-zoom__strip > * { scroll-snap-stop: always; transform: translateZ(0); }
 }
+/* Each photograph rests flush with the screen edge: the older 20px scroll padding left a sliver of the previous one. */
+.av-product__media { scroll-padding: 0; }
