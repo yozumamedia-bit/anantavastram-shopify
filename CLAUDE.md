@@ -120,3 +120,9 @@ Run `shopify theme check` before every commit.
 - Studio visits: every "Book a studio visit" link (`snippets/av-visit-link.liquid`: homepage Commissions band, enquiry sections, footer "Visits by appointment") opens one pop-up (`snippets/av-visit-dialog.liquid`, rendered in `theme.liquid`) offering Google Calendar (`av_calendar_url`, hidden while empty) and WhatsApp.
 - Studio visit pop-up options (23 Nov, evening): **Video call** (`av_calendar_url` = the Ananta Vastram account's one Google Calendar booking page, a 30-minute Google Meet consultation; the account's plan allows only one booking page) and **WhatsApp** for a visit in person.
 - 24 Nov 2026: "The Architecture of Odisha" is renamed **Kalinga** (`/products/kalinga`; the two older addresses redirect). Gallery campaign 2 shows ten photographs (`av-campaign` takes up to twelve) and never the shell design photograph.
+
+## Store settings as of 30 Nov 2026 (in Shopify admin, not in this repo)
+- Shipping is managed under Markets → India (Shopify moved it there). Two options: **Free insured shipping** (₹0, shown as 8 to 13 business days = six to eight days to send + two to five by courier) and **Expedited insured shipping** (₹500, no stated time). The old delivery profile is no longer what checkout uses.
+- Checkout: "Email me with news and offers" is never pre-ticked. Branding set through the checkout branding API: wordmark image `av-checkout-wordmark.png` centred, accent and brand colour kumkum, ivory background, Karla. The Basic plan does not allow button, text or corner settings beyond these.
+- A ₹0 product has no Order button by design (`av-edition-line` treats price 0 as "soon"). Test product `test-piece` is archived; test orders AV-1001 to AV-1010 are cancelled and tagged `test`.
+- Open: Shiprocket needs "updated data access" (owner to approve in the app); "Razorpay COD & Magic Checkout" app is flagged incompatible with Markets shipping.
